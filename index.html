@@ -2,197 +2,362 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<title>TV Player App – Download</title>
+<title>TV Player Services</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
 
 <style>
 *{box-sizing:border-box;}
 body{
     margin:0;
-    font-family: Arial, sans-serif;
-    background:#f2f2f2;
-    color:#333;
+    font-family:'Segoe UI',Arial,sans-serif;
+    background:linear-gradient(180deg,#eef3ff,#fdf0f7);
+    padding-top:120px; /* header ke liye extra space */
+    padding-bottom:100px;
 }
+
+/* ================= HEADER ================= */
 header{
-    background:linear-gradient(135deg,#0d47a1,#1976d2);
+    position:fixed;
+    top:0; left:0;
+    width:100%;
+    background:linear-gradient(135deg,#673ab7,#2196f3,#00bcd4);
     color:#fff;
-    padding:25px 15px;
     text-align:center;
+    padding:28px 16px;
+    z-index:1000;
+    box-shadow:0 6px 25px rgba(0,0,0,.45);
+    backdrop-filter: blur(8px);
 }
-header h1{margin:0;font-size:26px;}
-header p{margin-top:8px;font-size:15px;}
-
-.container{
-    max-width:900px;
-    margin:auto;
-    padding:12px;
+header h2{
+    margin:0;
+    font-size:32px;
+    font-weight:900;
+    letter-spacing:1.2px;
+    text-shadow:2px 2px 6px rgba(0,0,0,0.4);
+}
+header h2 span{
+    color:#ffeb3b; /* highlighted app name */
+}
+header p{
+    margin:6px 0 0;
+    font-size:16px;
+    font-weight:600;
+    opacity:.9;
+    text-shadow:1px 1px 4px rgba(0,0,0,0.3);
 }
 
+/* ================= LAYOUT ================= */
+.container{max-width:1100px;margin:auto;padding:16px;}
+.section{display:none;}
+.section.active{display:block;}
+
+/* ================= CARD ================= */
 .card{
     background:#fff;
-    margin:15px 0;
-    padding:20px;
-    border-radius:10px;
-    box-shadow:0 2px 6px rgba(0,0,0,0.1);
+    margin:18px 0;
+    padding:26px;
+    border-radius:22px;
+    box-shadow:0 10px 30px rgba(0,0,0,.18);
+    transition:.3s;
+}
+.card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 14px 35px rgba(0,0,0,.25);
+}
+h2{margin-top:0;color:#3f51b5;}
+
+/* ================= CHANNELS ================= */
+.channel-scroll{
+    display:flex;
+    gap:18px;
+    overflow-x:auto;
+}
+.channel-scroll::-webkit-scrollbar{display:none;}
+.channel{
+    min-width:95px;
+    text-align:center;
+    cursor:pointer;
+}
+.channel img{
+    width:80px;
+    height:80px;
+    border-radius:50%;
+    border:3px solid transparent;
+    background:linear-gradient(#fff,#fff) padding-box,
+               linear-gradient(45deg,#ff4081,#7c4dff,#00e5ff) border-box;
+    box-shadow:0 0 12px rgba(124,77,255,.6);
+    transition:.3s;
+}
+.channel:hover img{
+    transform:scale(1.08);
+    box-shadow:0 0 20px rgba(255,64,129,.9);
 }
 
-h2{
-    color:#0d47a1;
-    margin-top:0;
-    font-size:20px;
+/* ================= PLAYER ================= */
+video{
+    width:100%;
+    height:280px;
+    background:#000;
+    border-radius:18px;
+    box-shadow:0 0 25px rgba(0,0,0,.5);
 }
 
-.download-box{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:15px;
-    margin-top:10px;
-}
-
+/* ================= DOWNLOAD BUTTONS ================= */
 .download-btn{
     display:block;
+    margin:12px 0;
+    padding:16px;
     text-align:center;
-    padding:18px 10px;
-    border-radius:10px;
-    text-decoration:none;
+    border-radius:18px;
     color:#fff;
-    font-size:17px;
+    text-decoration:none;
+    font-weight:bold;
+    letter-spacing:.5px;
+    transition:.3s;
+}
+.download-btn:hover{transform:scale(1.03);}
+.mobile{background:linear-gradient(135deg,#43a047,#00e676);}
+.tv{background:linear-gradient(135deg,#8e24aa,#ff4081);}
+
+/* ================= PLANS ================= */
+.plans{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:20px;
+    margin-top:16px;
+}
+.plan-card{
+    border-radius:20px;
+    padding:24px;
+    text-align:center;
+    border:3px solid transparent;
+    background:linear-gradient(#fff,#fff) padding-box,
+               linear-gradient(135deg,#bbb,#ddd) border-box;
+    cursor:pointer;
+    transition:.3s;
+    position:relative;
+}
+.plan-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 14px 35px rgba(0,0,0,.25);
+}
+.plan-card.active{
+    background:linear-gradient(#ede7f6,#f3e5f5) padding-box,
+               linear-gradient(135deg,#673ab7,#ff4081) border-box;
+}
+.badge{
+    position:absolute;
+    top:-12px;left:50%;
+    transform:translateX(-50%);
+    background:linear-gradient(135deg,#ff9800,#ff5722);
+    color:#fff;
+    padding:6px 14px;
+    border-radius:20px;
+    font-size:12px;
     font-weight:bold;
 }
-
-.mobile{
-    background:#2e7d32;
+.plan-price{
+    font-size:36px;
+    font-weight:800;
+    margin:12px 0;
+    color:#673ab7;
 }
-.mobile:hover{background:#1b5e20;}
+.plan-channels{font-size:18px;margin-bottom:14px;}
+.plan-desc{font-size:14px;opacity:.8;}
 
-.tv{
-    background:#6a1b9a;
-}
-.tv:hover{background:#4a148c;}
-
-.note{
-    margin-top:15px;
-    background:#fff8e1;
-    border-left:5px solid #ffb300;
-    padding:12px;
-    border-radius:6px;
-    font-size:14px;
-}
-
-footer{
-    background:#222;
-    color:#ccc;
+/* ================= PAY BOX ================= */
+.pay-box{
+    margin-top:30px;
+    padding:22px;
+    border-radius:18px;
+    background:linear-gradient(180deg,#f5f5f5,#ffffff);
     text-align:center;
-    padding:15px;
-    font-size:13px;
-    margin-top:20px;
+    box-shadow:inset 0 0 12px rgba(0,0,0,.1);
 }
+.pay-box h3{margin-top:0;color:#444;}
+.pay-btn{
+    display:inline-block;
+    margin-top:16px;
+    padding:16px 26px;
+    border-radius:30px;
+    background:linear-gradient(135deg,#43a047,#00e676);
+    color:#fff;
+    font-size:18px;
+    font-weight:bold;
+    text-decoration:none;
+    transition:.3s;
+}
+.pay-btn:hover{transform:scale(1.06);}
 
-/* Mobile screen */
-@media(max-width:600px){
-    header h1{font-size:22px;}
-    .download-box{
-        grid-template-columns:1fr;
-    }
+/* ================= BOTTOM MENU ================= */
+.bottom-menu{
+    position:fixed;bottom:0;left:0;width:100%;
+    background:linear-gradient(135deg,#ffffff,#e3f2fd);
+    border-top:1px solid #ccc;
+    display:flex;justify-content:space-around;
+    padding:12px 0;
+    box-shadow:0 -6px 20px rgba(0,0,0,.25);
 }
+.bottom-menu a{
+    text-decoration:none;color:#555;font-size:14px;text-align:center;
+}
+.bottom-menu span{display:block;font-size:26px;}
+.bottom-menu a.active{color:#673ab7;font-weight:bold;}
+.bottom-menu a.active span{transform:scale(1.15);}
 </style>
 </head>
 
 <body>
 
 <header>
-    <h1>📺 TV Player App</h1>
-    <p>Mobile और Android TV के लिए Live TV Player</p>
+    <h2>📺 <span>TV Player Services</span></h2>
+    <p>Mobile & Android TV</p>
 </header>
 
 <div class="container">
 
-<div class="card">
-    <h2>📌 App के बारे में</h2>
-    <p>
-        TV Player App एक Live TV Streaming एप्लिकेशन है, जिसकी मदद से आप
-        Android Mobile और Android TV पर News, Entertainment,
-        Music, Religious और Local TV Channels देख सकते हैं।
-    </p>
-</div>
-
-<div class="card">
-    <h2>✨ मुख्य विशेषताएँ</h2>
-    <ul>
-        <li>Live TV Streaming</li>
-        <li>Fast & Smooth Player</li>
-        <li>Low Buffering</li>
-        <li>Category Wise Channels</li>
-        <li>Mobile + Android TV Support</li>
-        <li>24×7 TV Player</li>
-    </ul>
-</div>
-
-<div class="card">
-    <h2>📡 चैनल जानकारी</h2>
-    <p>
-        News, Entertainment, Music, Religious और Local चैनल उपलब्ध हैं।
-        <br><b>कुल चैनल:</b> 50+ (नियमित अपडेट)
-    </p>
-</div>
-
-<div class="card">
-    <h2>⬇️ App डाउनलोड करें</h2>
-
-    <div class="download-box">
-        <!-- Mobile APK -->
-        <a href="TvPlayer-Mobile.apk" download class="download-btn mobile">
-            📱 Mobile APK Download
-        </a>
-
-        <!-- Android TV APK -->
-        <a href="TvPlayer-TV.apk" download class="download-btn tv">
-            📺 Android TV APK Download
-        </a>
+<!-- HOME -->
+<div id="home" class="section">
+    <div class="card">
+        <h2>📡 Live Channels</h2>
+        <div class="channel-scroll">
+            <div class="channel" onclick="playChannel('https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8')">
+                <img src="logo1.png"><br>News
+            </div>
+            <div class="channel" onclick="playChannel('https://bitdash-a.akamaihd.net/content/sintel/hls/playlist.m3u8')">
+                <img src="logo2.png"><br>Movies
+            </div>
+            <div class="channel" onclick="playChannel('https://rajdularihits.in/hls/live/music.m3u8')">
+                <img src="logo3.png"><br>Music
+            </div>
+        </div>
     </div>
 
-    <div class="note">
-        📱 <b>Mobile APK:</b> Android फोन के लिए  
-        <br>
-        📺 <b>TV APK:</b> Android TV / Smart TV / TV Box के लिए  
-        <br><br>
-        इंस्टॉल से पहले  
-        <b>Settings → Security → Unknown Sources ON</b> करें
+    <div class="card">
+        <h2>⬇️ App Download</h2>
+        <a href="TvPlayer-Mobile.apk" class="download-btn mobile" onclick="countDownload()">📱 Mobile APK</a>
+        <a href="TvPlayer-TV.apk" class="download-btn tv" onclick="countDownload()">📺 Android TV APK</a>
+        <p><b>Total Downloads:</b> <span id="downloadCount">0</span></p>
     </div>
 </div>
 
-<div class="card">
-    <h2>📲 इंस्टॉल कैसे करें?</h2>
-    <ol>
-        <li>सही APK डाउनलोड करें (Mobile या TV)</li>
-        <li>Unknown Sources ON करें</li>
-        <li>APK फाइल खोलें</li>
-        <li>Install दबाएँ</li>
-    </ol>
+<!-- PLAYER -->
+<div id="player" class="section">
+    <div class="card">
+        <h2>▶ Live TV</h2>
+        <video id="video" controls autoplay></video>
+    </div>
 </div>
 
-<div class="card">
-    <h2>📝 रजिस्ट्रेशन</h2>
-    <p>
-        App खोलें → Register / Login करें → OTP डालें → चैनल देखें  
-        <br>
-        <em>(अगर Login सिस्टम नहीं है तो रजिस्ट्रेशन की जरूरत नहीं)</em>
-    </p>
+<!-- RECHARGE -->
+<div id="recharge" class="section">
+    <div class="card">
+        <h2>💰 Recharge Plans</h2>
+        <p style="opacity:.8">Select a plan to unlock channels</p>
+
+        <div class="plans">
+            <div class="plan-card" onclick="selectPlan(this,50,'100 Channels')">
+                <div class="plan-price">₹50</div>
+                <div class="plan-channels">100 Channels</div>
+                <div class="plan-desc">News • Movies • Music</div>
+            </div>
+            <div class="plan-card active" onclick="selectPlan(this,100,'200 Channels')">
+                <div class="badge">RECOMMENDED</div>
+                <div class="plan-price">₹100</div>
+                <div class="plan-channels">200 Channels</div>
+                <div class="plan-desc">HD + Premium Channels</div>
+            </div>
+            <div class="plan-card" onclick="selectPlan(this,500,'All Channels')">
+                <div class="plan-price">₹500</div>
+                <div class="plan-channels">All Channels</div>
+                <div class="plan-desc">Full Access • No Limit</div>
+            </div>
+        </div>
+
+        <div class="pay-box">
+            <h3>Selected Plan</h3>
+            <p><b id="planName">200 Channels</b> — ₹<b id="planAmount">100</b></p>
+            <img src="upi-qr.png" style="width:220px;border-radius:16px;">
+            <br>
+            <a id="payBtn" class="pay-btn" href="#">Pay via UPI</a>
+        </div>
+    </div>
 </div>
 
-<div class="card">
-    <h2>⚠️ Disclaimer</h2>
-    <p>
-        यह App केवल Internet Streaming पर आधारित है।
-        सभी चैनलों के अधिकार उनके मालिकों के पास सुरक्षित हैं।
-    </p>
+<!-- ABOUT -->
+<div id="about" class="section">
+    <div class="card">
+        <h2>ℹ️ About</h2>
+        <p>Internet based Live TV Player. All rights belong to channel owners.</p>
+        <p>Version 1.0</p>
+        <p><b>Support Toll-Free:</b> 7543-874-086</p>
+    </div>
 </div>
 
 </div>
 
-<footer>
-    © 2026 TV Player App | All Rights Reserved
-</footer>
+<!-- BOTTOM MENU -->
+<div class="bottom-menu">
+    <a onclick="openSection('home',this)"><span>🏠</span>Home</a>
+    <a onclick="openSection('player',this)"><span>▶</span>Live</a>
+    <a onclick="openSection('recharge',this)"><span>💰</span>Recharge</a>
+    <a onclick="openSection('about',this)"><span>ℹ️</span>About</a>
+</div>
+
+<script>
+let hls;
+const UPI_ID="7543874086@ybl";
+
+function openSection(id,el){
+    document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    document.querySelectorAll('.bottom-menu a').forEach(b=>b.classList.remove('active'));
+    if(el) el.classList.add('active');
+    localStorage.setItem("section",id);
+}
+
+function playChannel(url){
+    const video=document.getElementById("video");
+    if(hls){hls.destroy();}
+    if(Hls.isSupported()){
+        hls=new Hls();
+        hls.loadSource(url);
+        hls.attachMedia(video);
+    }else{
+        video.src=url;
+    }
+    localStorage.setItem("lastChannel",url);
+    openSection("player",document.querySelector(".bottom-menu a:nth-child(2)"));
+}
+
+function countDownload(){
+    let c=localStorage.getItem("downloads")||0;
+    c++;
+    localStorage.setItem("downloads",c);
+    document.getElementById("downloadCount").innerText=c;
+}
+
+function selectPlan(el,amount,name){
+    document.querySelectorAll('.plan-card').forEach(p=>p.classList.remove('active'));
+    el.classList.add('active');
+    document.getElementById("planName").innerText=name;
+    document.getElementById("planAmount").innerText=amount;
+    document.getElementById("payBtn").href=
+        `upi://pay?pa=${UPI_ID}&pn=TV Player Recharge&am=${amount}&cu=INR&tn=${name}`;
+}
+
+window.onload=()=>{
+    document.getElementById("downloadCount").innerText=localStorage.getItem("downloads")||0;
+    let sec=localStorage.getItem("section")||"home";
+    openSection(sec,document.querySelector(".bottom-menu a"));
+    let ch=localStorage.getItem("lastChannel");
+    if(ch) playChannel(ch);
+    let defaultPlan=document.querySelector(".plan-card.active");
+    if(defaultPlan) selectPlan(defaultPlan,100,"200 Channels");
+}
+</script>
 
 </body>
 </html>
