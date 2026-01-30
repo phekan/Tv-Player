@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<title>TV Player App – Download</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{box-sizing:border-box;}
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background:#f2f2f2;
+    color:#333;
+}
+header{
+    background:linear-gradient(135deg,#0d47a1,#1976d2);
+    color:#fff;
+    padding:25px 15px;
+    text-align:center;
+}
+header h1{margin:0;font-size:26px;}
+header p{margin-top:8px;font-size:15px;}
+
+.container{
+    max-width:900px;
+    margin:auto;
+    padding:12px;
+}
+
+.card{
+    background:#fff;
+    margin:15px 0;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 2px 6px rgba(0,0,0,0.1);
+}
+
+h2{
+    color:#0d47a1;
+    margin-top:0;
+    font-size:20px;
+}
+
+.download-box{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+    margin-top:10px;
+}
+
+.download-btn{
+    display:block;
+    text-align:center;
+    padding:18px 10px;
+    border-radius:10px;
+    text-decoration:none;
+    color:#fff;
+    font-size:17px;
+    font-weight:bold;
+}
+
+.mobile{
+    background:#2e7d32;
+}
+.mobile:hover{background:#1b5e20;}
+
+.tv{
+    background:#6a1b9a;
+}
+.tv:hover{background:#4a148c;}
+
+.note{
+    margin-top:15px;
+    background:#fff8e1;
+    border-left:5px solid #ffb300;
+    padding:12px;
+    border-radius:6px;
+    font-size:14px;
+}
+
+footer{
+    background:#222;
+    color:#ccc;
+    text-align:center;
+    padding:15px;
+    font-size:13px;
+    margin-top:20px;
+}
+
+/* Mobile screen */
+@media(max-width:600px){
+    header h1{font-size:22px;}
+    .download-box{
+        grid-template-columns:1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>📺 TV Player App</h1>
+    <p>Mobile और Android TV के लिए Live TV Player</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+    <h2>📌 App के बारे में</h2>
+    <p>
+        TV Player App एक Live TV Streaming एप्लिकेशन है, जिसकी मदद से आप
+        Android Mobile और Android TV पर News, Entertainment,
+        Music, Religious और Local TV Channels देख सकते हैं।
+    </p>
+</div>
+
+<div class="card">
+    <h2>✨ मुख्य विशेषताएँ</h2>
+    <ul>
+        <li>Live TV Streaming</li>
+        <li>Fast & Smooth Player</li>
+        <li>Low Buffering</li>
+        <li>Category Wise Channels</li>
+        <li>Mobile + Android TV Support</li>
+        <li>24×7 TV Player</li>
+    </ul>
+</div>
+
+<div class="card">
+    <h2>📡 चैनल जानकारी</h2>
+    <p>
+        News, Entertainment, Music, Religious और Local चैनल उपलब्ध हैं।
+        <br><b>कुल चैनल:</b> 50+ (नियमित अपडेट)
+    </p>
+</div>
+
+<div class="card">
+    <h2>⬇️ App डाउनलोड करें</h2>
+
+    <div class="download-box">
+        <!-- Mobile APK -->
+        <a href="TvPlayer-Mobile.apk" download class="download-btn mobile">
+            📱 Mobile APK Download
+        </a>
+
+        <!-- Android TV APK -->
+        <a href="TvPlayer-TV.apk" download class="download-btn tv">
+            📺 Android TV APK Download
+        </a>
+    </div>
+
+    <div class="note">
+        📱 <b>Mobile APK:</b> Android फोन के लिए  
+        <br>
+        📺 <b>TV APK:</b> Android TV / Smart TV / TV Box के लिए  
+        <br><br>
+        इंस्टॉल से पहले  
+        <b>Settings → Security → Unknown Sources ON</b> करें
+    </div>
+</div>
+
+<div class="card">
+    <h2>📲 इंस्टॉल कैसे करें?</h2>
+    <ol>
+        <li>सही APK डाउनलोड करें (Mobile या TV)</li>
+        <li>Unknown Sources ON करें</li>
+        <li>APK फाइल खोलें</li>
+        <li>Install दबाएँ</li>
+    </ol>
+</div>
+
+<div class="card">
+    <h2>📝 रजिस्ट्रेशन</h2>
+    <p>
+        App खोलें → Register / Login करें → OTP डालें → चैनल देखें  
+        <br>
+        <em>(अगर Login सिस्टम नहीं है तो रजिस्ट्रेशन की जरूरत नहीं)</em>
+    </p>
+</div>
+
+<div class="card">
+    <h2>⚠️ Disclaimer</h2>
+    <p>
+        यह App केवल Internet Streaming पर आधारित है।
+        सभी चैनलों के अधिकार उनके मालिकों के पास सुरक्षित हैं।
+    </p>
+</div>
+
+</div>
+
+<footer>
+    © 2026 TV Player App | All Rights Reserved
+</footer>
+
+</body>
+</html>
